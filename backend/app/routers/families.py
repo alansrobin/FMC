@@ -28,7 +28,7 @@ async def list_families(current_user: User = Depends(get_current_user)):
 
 @router.post('/', response_model=Family)
 async def create_family(family: Family, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ['priest', 'committee']:
+    if current_user.get('role') not in ['admin', 'priest', 'committee']:
         raise HTTPException(status_code=403, detail="Not authorized to create families")
     
     doc = family.dict(by_alias=True, exclude={"id"})
@@ -55,7 +55,7 @@ async def get_family(family_id: str, current_user: User = Depends(get_current_us
 
 @router.put('/{family_id}', response_model=Family)
 async def update_family(family_id: str, family_update: Family, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ['priest', 'committee']:
+    if current_user.get('role') not in ['admin', 'priest', 'committee']:
         raise HTTPException(status_code=403, detail="Not authorized to update families")
     
     update_data = family_update.dict(exclude_unset=True, by_alias=True, exclude={"id"})
@@ -71,7 +71,7 @@ async def update_family(family_id: str, family_update: Family, current_user: Use
 
 @router.post('/{family_id}/members', response_model=Family)
 async def add_member(family_id: str, member: Member, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ['priest', 'committee']:
+    if current_user.get('role') not in ['admin', 'priest', 'committee']:
         raise HTTPException(status_code=403, detail="Not authorized to add members")
     
     res = await db.families.find_one_and_update(

@@ -9,7 +9,7 @@ router = APIRouter(prefix='/api/meetings', tags=['meetings'])
 
 @router.get('/', response_model=List[Meeting])
 async def list_meetings(current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ['priest', 'committee', 'unit_leader']:
+    if current_user.get('role') not in ['admin', 'priest', 'committee', 'unit_leader']:
         raise HTTPException(status_code=403, detail="Not authorized to view meetings")
     
     cursor = db.meetings.find().sort("date", 1)
@@ -19,7 +19,7 @@ async def list_meetings(current_user: User = Depends(get_current_user)):
 @router.post('/', response_model=Meeting)
 async def create_meeting(meeting_in: MeetingCreate, current_user: User = Depends(get_current_user)):
     try:
-        if current_user.get('role') not in ['priest', 'committee']:
+        if current_user.get('role') not in ['admin', 'priest', 'committee']:
             raise HTTPException(status_code=403, detail="Not authorized to schedule meetings")
         
         meeting_data = meeting_in.dict()

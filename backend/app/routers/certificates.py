@@ -34,7 +34,7 @@ async def list_certificates(current_user: User = Depends(get_current_user)):
 
 @router.post('/', response_model=Certificate)
 async def create_certificate(cert: Certificate, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ['priest', 'committee']:
+    if current_user.get('role') not in ['admin', 'priest', 'committee']:
         raise HTTPException(status_code=403, detail="Not authorized to issue certificates")
     
     doc = cert.dict(by_alias=True, exclude={"id"})

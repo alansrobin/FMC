@@ -29,10 +29,10 @@ export default function Login() {
     const fillDemoCredentials = (role) => {
         if (role === 'admin') {
             setUsername('admin');
-            setPassword('123');
+            setPassword('admin123');
         } else {
-            setUsername('alan.s.robin@gmail.com');
-            setPassword('password123'); // Adjust as needed or let user know to update DB
+            setUsername('alan');
+            setPassword('123');
         }
     };
 
@@ -206,15 +206,9 @@ export default function Login() {
                             backgroundImage: 'none',
                         }}
                     >
-                        <Tabs
-                            value={tab}
-                            onChange={handleTabChange}
-                            variant="fullWidth"
-                            sx={{ mb: 3, borderBottom: 1, borderColor: 'divider' }}
-                        >
-                            <Tab label="Sign In" />
-                            <Tab label="Sign Up" />
-                        </Tabs>
+                        <Typography variant="h5" align="center" sx={{ mb: 3, fontWeight: 600, color: 'text.primary' }}>
+                            Sign In
+                        </Typography>
 
                         {error && (
                             <Alert severity="error" sx={{ mb: 2 }}>

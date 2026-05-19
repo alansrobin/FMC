@@ -16,6 +16,10 @@ app.add_middleware(
     allow_origins=[
         "https://fmc-kohl.vercel.app",   # production
         "http://localhost:3000",         # local dev
+        "http://localhost:5173",         # Vite dev
+        "http://127.0.0.1:5173",         # Vite dev local
+        "http://localhost:5174",         # Vite dev alternative
+        "http://127.0.0.1:5174",         # Vite dev alternative local
     ],
     allow_origin_regex=r"^https://.*\.vercel\.app$",
     allow_credentials=True,

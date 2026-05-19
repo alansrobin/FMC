@@ -9,7 +9,7 @@ router = APIRouter(prefix='/api/prayers', tags=['prayers'])
 
 @router.get('/', response_model=List[PrayerRequest])
 async def list_prayers(current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ['priest', 'committee', 'unit_leader']:
+    if current_user.get('role') not in ['admin', 'priest', 'committee', 'unit_leader']:
         # Regular members might only see their own? Or none?
         # Requirement: "prayer request tab for giving prayer request for every members"
         # Usually leaders view them. Let's show own requests to members.

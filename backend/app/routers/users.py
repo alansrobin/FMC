@@ -13,7 +13,7 @@ class ApprovalRequest(BaseModel):
 
 @router.get("/pending", response_model=List[User])
 async def get_pending_users(current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ["priest", "committee"]:
+    if current_user.get('role') not in ["admin", "priest", "committee"]:
         raise HTTPException(status_code=403, detail="Not authorized")
     
     users = await db.users.find({"is_approved": False}).to_list(100)
@@ -21,7 +21,7 @@ async def get_pending_users(current_user: User = Depends(get_current_user)):
 
 @router.put("/{user_id}/approve")
 async def approve_user(user_id: str, approval: ApprovalRequest, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ["priest", "committee"]:
+    if current_user.get('role') not in ["admin", "priest", "committee"]:
         raise HTTPException(status_code=403, detail="Not authorized")
     
     if not ObjectId.is_valid(user_id):
@@ -57,7 +57,7 @@ async def list_users(current_user: User = Depends(get_current_user)):
              query = {"unit": current_user.get('unit')}
         else:
              query = {"_id": current_user.get('_id')}
-    elif current_user.get('role') not in ["priest", "committee"]:
+    elif current_user.get('role') not in ["admin", "priest", "committee"]:
         raise HTTPException(status_code=403, detail="Not authorized")
     
     # Priest/Committee see all (query remains {})
@@ -73,7 +73,7 @@ class UserUpdate(BaseModel):
 
 @router.put("/{user_id}", response_model=User)
 async def update_user(user_id: str, update: UserUpdate, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ["priest", "committee"]:
+    if current_user.get('role') not in ["admin", "priest", "committee"]:
         raise HTTPException(status_code=403, detail="Not authorized")
     
     if not ObjectId.is_valid(user_id):
@@ -97,7 +97,7 @@ async def update_user(user_id: str, update: UserUpdate, current_user: User = Dep
 
 @router.delete("/{user_id}/reject")
 async def reject_user(user_id: str, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ["priest", "committee"]:
+    if current_user.get('role') not in ["admin", "priest", "committee"]:
         raise HTTPException(status_code=403, detail="Not authorized")
 
     if not ObjectId.is_valid(user_id):

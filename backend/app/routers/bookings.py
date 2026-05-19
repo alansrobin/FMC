@@ -19,7 +19,7 @@ async def get_facilities():
 
 @router.post("/facilities", response_model=Facility)
 async def create_facility(facility: Facility, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ["priest", "committee"]:
+    if current_user.get('role') not in ["admin", "priest", "committee"]:
         raise HTTPException(status_code=403, detail="Not authorized")
     
     new_facility = await db.facilities.insert_one(facility.model_dump(by_alias=True, exclude={"id"}))
@@ -28,7 +28,7 @@ async def create_facility(facility: Facility, current_user: User = Depends(get_c
 
 @router.put("/facilities/{id}", response_model=Facility)
 async def update_facility(id: str, facility: Facility, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ["priest", "committee"]:
+    if current_user.get('role') not in ["admin", "priest", "committee"]:
         raise HTTPException(status_code=403, detail="Not authorized")
     
     update_data = facility.model_dump(exclude_unset=True, exclude={"id"})
@@ -43,7 +43,7 @@ async def update_facility(id: str, facility: Facility, current_user: User = Depe
 
 @router.delete("/facilities/{id}")
 async def delete_facility(id: str, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ["priest", "committee"]:
+    if current_user.get('role') not in ["admin", "priest", "committee"]:
         raise HTTPException(status_code=403, detail="Not authorized")
     
     result = await db.facilities.delete_one({"_id": ObjectId(id)})

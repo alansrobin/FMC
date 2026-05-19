@@ -87,7 +87,7 @@ async def approve_fee(fee_id: str, current_user: User = Depends(get_current_user
 
 @router.post('/{fee_id}/reminder')
 async def send_reminder(fee_id: str, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ["priest", "committee"]:
+    if current_user.get('role') not in ["admin", "priest", "committee"]:
          raise HTTPException(status_code=403, detail="Not authorized")
     
     fee = await db.fees.find_one({"_id": ObjectId(fee_id)})

@@ -17,7 +17,7 @@ async def get_sponsorships():
 
 @router.post("/", response_model=Sponsorship)
 async def create_sponsorship(sponsorship: Sponsorship, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ["priest", "committee"]:
+    if current_user.get('role') not in ["admin", "priest", "committee"]:
         raise HTTPException(status_code=403, detail="Not authorized")
     
     sponsorship.created_by = current_user.get('username')
@@ -27,7 +27,7 @@ async def create_sponsorship(sponsorship: Sponsorship, current_user: User = Depe
 
 @router.put("/{id}", response_model=Sponsorship)
 async def update_sponsorship(id: str, sponsorship_update: Sponsorship, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ["priest", "committee"]:
+    if current_user.get('role') not in ["admin", "priest", "committee"]:
         raise HTTPException(status_code=403, detail="Not authorized")
     
     update_data = sponsorship_update.model_dump(exclude_unset=True, exclude={"id", "created_at", "created_by"})
@@ -40,7 +40,7 @@ async def update_sponsorship(id: str, sponsorship_update: Sponsorship, current_u
 
 @router.delete("/{id}")
 async def delete_sponsorship(id: str, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ["priest", "committee"]:
+    if current_user.get('role') not in ["admin", "priest", "committee"]:
         raise HTTPException(status_code=403, detail="Not authorized")
     
     delete_result = await db.sponsorships.delete_one({"_id": ObjectId(id)})

@@ -15,7 +15,7 @@ async def list_events(current_user: User = Depends(get_current_user)):
 
 @router.post('/', response_model=Event)
 async def create_event(event: Event, current_user: User = Depends(get_current_user)):
-    if current_user.get('role') not in ['priest', 'committee']:
+    if current_user.get('role') not in ['admin', 'priest', 'committee']:
         raise HTTPException(status_code=403, detail="Not authorized to create events")
     
     event.created_by = current_user.get('full_name') or current_user.get('username')
